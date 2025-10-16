@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz — Deploy a Website on GitHub Pages</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#6ee7b7;--muted:#9aa4b2;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,Segoe UI,Roboto,system-ui,-apple-system,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,#081024 0%, #071425 100%); color:#e6eef6; padding:32px;}
+    .wrap{max-width:900px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); padding:22px; border-radius:12px; box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+
+    form .q{padding:14px;border-radius:10px;background:var(--glass);margin-bottom:12px}
+    .q h3{margin:0 0 8px 0;font-size:15px}
+    .options{display:flex;flex-direction:column;gap:8px}
+    label.option{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer}
+    label.option input{appearance:none;width:18px;height:18px;border-radius:4px;border:2px solid rgba(255,255,255,0.12);flex:0 0 18px}
+    label.option input:checked{background:var(--accent);border-color:var(--accent)}
+    label.option span.txt{flex:1}
+
+    .actions{display:flex;gap:12px;align-items:center;margin-top:12px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:inherit;font-weight:600;cursor:pointer}
+    button.primary{background:linear-gradient(90deg,var(--accent),#4fd1c5);color:#022; border:0}
+    button:disabled{opacity:0.45;cursor:not-allowed}
+
+    .results{margin-top:16px;padding:12px;border-radius:10px;background:rgba(0,0,0,0.35);}
+    .answer{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px}
+    .answer.correct{background:rgba(110,231,183,0.12);border:1px solid rgba(110,231,183,0.12);color:var(--accent)}
+    .answer.wrong{background:rgba(255,120,120,0.06);border:1px solid rgba(255,120,120,0.06);color:#ff9b9b}
+    small.expl{display:block;color:var(--muted);margin-top:6px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    @media (max-width:600px){body{padding:18px}.card{padding:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Quiz: How to Deploy a Website on GitHub Pages</h1>
+        <p class="lead">Choose the best answer. Answers will be revealed after you complete all questions.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="quizForm">
+
+        <!-- Questions -->
+        <div class="q" data-q="1">
+          <h3>1. What is the first step in deploying a website on GitHub Pages?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q1" value="A"><span class="txt">A) Upload your website files</span></label>
+            <label class="option"><input type="radio" name="q1" value="B"><span class="txt">B) Create a new repository</span></label>
+            <label class="option"><input type="radio" name="q1" value="C"><span class="txt">C) Enable GitHub Pages</span></label>
+            <label class="option"><input type="radio" name="q1" value="D"><span class="txt">D) Edit your index file</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="2">
+          <h3>2. What file should be present so your website opens correctly on GitHub Pages?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q2" value="A"><span class="txt">A) README.md</span></label>
+            <label class="option"><input type="radio" name="q2" value="B"><span class="txt">B) home.html</span></label>
+            <label class="option"><input type="radio" name="q2" value="C"><span class="txt">C) index.html</span></label>
+            <label class="option"><input type="radio" name="q2" value="D"><span class="txt">D) main.css</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="3">
+          <h3>3. In what part of the repository can you enable GitHub Pages?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q3" value="A"><span class="txt">A) Actions</span></label>
+            <label class="option"><input type="radio" name="q3" value="B"><span class="txt">B) Settings → Pages</span></label>
+            <label class="option"><input type="radio" name="q3" value="C"><span class="txt">C) Code → Deploy</span></label>
+            <label class="option"><input type="radio" name="q3" value="D"><span class="txt">D) Branches → Main</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="4">
+          <h3>4. Which branch is usually selected when publishing your website?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q4" value="A"><span class="txt">A) feature</span></label>
+            <label class="option"><input type="radio" name="q4" value="B"><span class="txt">B) main</span></label>
+            <label class="option"><input type="radio" name="q4" value="C"><span class="txt">C) dev</span></label>
+            <label class="option"><input type="radio" name="q4" value="D"><span class="txt">D) project</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="5">
+          <h3>5. What should you do after selecting the main branch in GitHub Pages settings?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q5" value="A"><span class="txt">A) Save the changes</span></label>
+            <label class="option"><input type="radio" name="q5" value="B"><span class="txt">B) Delete the branch</span></label>
+            <label class="option"><input type="radio" name="q5" value="C"><span class="txt">C) Clone the repository</span></label>
+            <label class="option"><input type="radio" name="q5" value="D"><span class="txt">D) Close the page</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="6">
+          <h3>6. After successful deployment, what message will GitHub display?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q6" value="A"><span class="txt">A) “Deployment in progress.”</span></label>
+            <label class="option"><input type="radio" name="q6" value="B"><span class="txt">B) “Your repository is updated.”</span></label>
+            <label class="option"><input type="radio" name="q6" value="C"><span class="txt">C) “Your website is now live on GitHub Pages.”</span></label>
+            <label class="option"><input type="radio" name="q6" value="D"><span class="txt">D) “Error: Missing index.html.”</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="7">
+          <h3>7. What is the correct format of your live website link?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q7" value="A"><span class="txt">A) <code>https://repository.github.io/username/</code></span></label>
+            <label class="option"><input type="radio" name="q7" value="B"><span class="txt">B) <code>https://username.github.io/repository-name/</code></span></label>
+            <label class="option"><input type="radio" name="q7" value="C"><span class="txt">C) <code>https://github.com/repository-name/</code></span></label>
+            <label class="option"><input type="radio" name="q7" value="D"><span class="txt">D) <code>https://github.io/username/</code></span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="8">
+          <h3>8. (Hard) If your website does not load after deployment, which is the <strong>most likely</strong> reason?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q8" value="A"><span class="txt">A) Your account is new</span></label>
+            <label class="option"><input type="radio" name="q8" value="B"><span class="txt">B) You forgot to commit your files</span></label>
+            <label class="option"><input type="radio" name="q8" value="C"><span class="txt">C) Your repository name is too long</span></label>
+            <label class="option"><input type="radio" name="q8" value="D"><span class="txt">D) You created a public repository</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="9">
+          <h3>9. (Hard) Why does GitHub automatically display <code>index.html</code> as the homepage?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q9" value="A"><span class="txt">A) Because it’s the only file GitHub accepts</span></label>
+            <label class="option"><input type="radio" name="q9" value="B"><span class="txt">B) Because “index” is the default start file for web servers</span></label>
+            <label class="option"><input type="radio" name="q9" value="C"><span class="txt">C) Because it contains the CSS of the site</span></label>
+            <label class="option"><input type="radio" name="q9" value="D"><span class="txt">D) Because it’s alphabetically first</span></label>
+          </div>
+        </div>
+
+        <div class="q" data-q="10">
+          <h3>10. (Hard) Which of the following best describes what happens <strong>internally</strong> when you enable GitHub Pages?</h3>
+          <div class="options">
+            <label class="option"><input type="radio" name="q10" value="A"><span class="txt">A) GitHub uploads your files to another site</span></label>
+            <label class="option"><input type="radio" name="q10" value="B"><span class="txt">B) GitHub converts your repository into a hosted static webpage</span></label>
+            <label class="option"><input type="radio" name="q10" value="C"><span class="txt">C) GitHub renames all your files to HTML format</span></label>
+            <label class="option"><input type="radio" name="q10" value="D"><span class="txt">D) GitHub deletes your unused branches</span></label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="checkBtn" class="primary" disabled>Submit answers</button>
+          <button type="button" id="resetBtn">Clear / Try again</button>
+          <div style="margin-left:auto;color:var(--muted)" id="status">0 of 10 answered</div>
+        </div>
+
+      </form>
+
+      <div id="results" class="results" aria-live="polite" style="display:none"></div>
+
+    </section>
+
+    <footer>
+      <small>Interactive quiz — answers revealed only after all questions are completed.</small>
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById('quizForm');
+      const status = document.getElementById('status');
+      const checkBtn = document.getElementById('checkBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const resultsEl = document.getElementById('results');
+
+      const total = 10;
+      // Answer key from the user
+      const answers = { q1: 'B', q2: 'C', q3: 'B', q4: 'B', q5: 'A', q6: 'C', q7: 'B', q8: 'B', q9: 'B', q10: 'B' };
+      const explanations = {
+        q1: 'Create a repository first so you have a place to put your site files.',
+        q2: 'index.html is the default file web servers use as the homepage.',
+        q3: 'GitHub Pages is enabled in Settings → Pages.',
+        q4: 'Most projects use the main branch for the published site.',
+        q5: 'After choosing the branch you must save the changes to apply them.',
+        q6: 'GitHub shows a confirmation when the site is live.',
+        q7: 'The correct format is https://username.github.io/repository-name/.',
+        q8: 'If files were not committed and pushed, nothing is available to serve.',
+        q9: 'Web servers look for an index file (index.html) by convention.',
+        q10: 'GitHub builds a static site from the repository content and serves it.'
+      };
+
+      function updateStatus(){
+        const answered = Array.from(new FormData(form).keys()).length;
+        status.textContent = ${answered} of ${total} answered;
+        checkBtn.disabled = (answered !== total);
+      }
+
+      form.addEventListener('change', updateStatus);
+      updateStatus();
+
+      checkBtn.addEventListener('click', ()=>{
+        // calculate results
+        const data = new FormData(form);
+        let score = 0;
+        resultsEl.innerHTML = '';
+
+        for(let i=1;i<=total;i++){
+          const key = 'q'+i;
+          const user = data.get(key);
+          const correct = answers[key];
+          const wrapper = document.createElement('div');
+          wrapper.className = 'answer ' + (user===correct ? 'correct' : 'wrong');
+
+          const title = document.createElement('div');
+          title.innerHTML = <strong>Q${i} — Your answer:</strong> ${user ? user : '<em>no answer</em>'} — <strong>Correct:</strong> ${correct};
+          wrapper.appendChild(title);
+
+          const expl = document.createElement('small');
+          expl.className = 'expl';
+          expl.textContent = explanations[key] || '';
+          wrapper.appendChild(expl);
+
+          resultsEl.appendChild(wrapper);
+
+          if(user===correct) score++;
+        }
+
+        const summary = document.createElement('div');
+        summary.style.marginTop = '12px';
+        summary.style.padding = '10px';
+        summary.style.borderTop = '1px dashed rgba(255,255,255,0.04)';
+        summary.innerHTML = <strong>Score:</strong> ${score} / ${total} — ${Math.round((score/total)*100)}%;
+        resultsEl.insertBefore(summary, resultsEl.firstChild);
+
+        resultsEl.style.display = 'block';
+
+        // scroll to results smoothly
+        resultsEl.scrollIntoView({behavior:'smooth', block:'center'});
+      });
+
+      resetBtn.addEventListener('click', ()=>{
+        // reset all radio buttons
+        form.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+        resultsEl.style.display = 'none';
+        resultsEl.innerHTML = '';
+        updateStatus();
+      });
+
+    })();
+  </script>
+</body>
+</html>
